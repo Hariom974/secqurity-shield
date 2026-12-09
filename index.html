@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ScamShield AI analyses suspicious messages for scam and phishing signals using secure server-side AI.">
+<meta name="theme-color" content="#07111f">
+<title>ScamShield AI — Don't Trust. Verify First.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+<style>
+:root{
+  --canvas:#edf1f4;
+  --canvas-dark:#e4e9ee;
+  --white:#fff;
+  --ink:#08111e;
+  --ink-soft:#172436;
+  --navy:#06111f;
+  --navy-2:#0a1a2d;
+  --navy-3:#0d2138;
+  --muted:#687587;
+  --muted-light:#91a3b9;
+  --line:rgba(8,17,30,.11);
+  --line-light:rgba(255,255,255,.1);
+  --blue:#3976ff;
+  --cyan:#5ee8ff;
+  --orange:#ff5d2e;
+  --green:#22c58b;
+  --amber:#f5a524;
+  --red:#ef5350;
+  --shadow:0 32px 90px rgba(8,17,30,.14);
+  --shadow-soft:0 18px 50px rgba(8,17,30,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-width:320px;
+  overflow-x:hidden;
+  color:var(--ink);
+  background:var(--canvas);
+  font-family:"Manrope",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body.menu-open{overflow:hidden}
+button,textarea{font:inherit}
+button{border:0}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{color:#fff;background:var(--orange)}
+
+.shell{
+  width:min(1240px,calc(100% - 48px));
+  margin-inline:auto;
+}
+
+.icon{width:20px;height:20px;flex:none}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--orange);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"";
+  width:28px;
+  height:2px;
+  border-radius:999px;
+  background:currentColor;
+}
+
+.section-heading{max-width:750px}
+
+.section-heading h2{
+  margin-top:14px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(38px,5.5vw,68px);
+  line-height:.96;
+  letter-spacing:-3.5px;
+}
+
+.section-heading p{
+  max-width:620px;
+  margin-top:19px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+}
+
+.btn{
+  display:inline-flex;
+  min-height:52px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:0 22px;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+  font-weight:700;
+  transition:transform .25s,background .25s,border-color .25s,color .25s,box-shadow .25s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.menu-button:focus-visible,
+.faq-button:focus-visible,
+.history-clear:focus-visible{
+  outline:3px solid rgba(57,118,255,.32);
+  outline-offset:3px;
+}
+
+.btn-dark{
+  color:#fff;
+  background:var(--ink);
+  box-shadow:0 14px 34px rgba(8,17,30,.2);
+}
+
+.btn-dark:hover{background:var(--orange)}
+
+.btn-orange{
+  color:#fff;
+  background:linear-gradient(135deg,var(--orange),#ff7a4d);
+  box-shadow:0 15px 38px rgba(255,93,46,.28);
+}
+
+.btn-orange:hover{box-shadow:0 20px 45px rgba(255,93,46,.38)}
+
+.btn-outline{
+  color:var(--ink);
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(8,17,30,.14);
+  backdrop-filter:blur(14px);
+}
+
+.btn-outline:hover{background:#fff;border-color:var(--ink)}
+
+.announcement{
+  position:relative;
+  z-index:100;
+  padding:9px 16px;
+  color:#aebed1;
+  background:var(--navy);
+  text-align:center;
+  font-size:11px;
+}
+
+.announcement strong{color:#fff}
+
+.announcement-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin:0 9px 1px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 5px rgba(34,197,139,.12);
+}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:90;
+  border-bottom:1px solid var(--line);
+  background:rgba(237,241,244,.86);
+  backdrop-filter:blur(20px);
+}
+
+.nav{
+  display:flex;
+  min-height:76px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-.8px;
+}
+
+.brand-mark{
+  position:relative;
+  display:grid;
+  width:39px;
+  height:39px;
+  place-items:center;
+  color:#fff;
+  background:var(--ink);
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(8,17,30,.2);
+}
+
+.brand-mark::after{
+  content:"";
+  position:absolute;
+  top:-3px;
+  right:-3px;
+  width:10px;
+  height:10px;
+  border:3px solid var(--canvas);
+  border-radius:50%;
+  background:var(--orange);
+}
+
+.brand em{color:var(--orange);font-style:normal}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:31px;
+}
+
+.nav-link{
+  position:relative;
+  padding:9px 0;
+  color:#344154;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.nav-link::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:3px;
+  left:0;
+  height:2px;
+  background:var(--orange);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .25s;
+}
+
+.nav-link:hover::after{
+  transform:scaleX(1);
+  transform-origin:left;
+}
+
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .btn{min-height:44px;padding-inline:18px}
+
+.menu-button{
+  display:none;
+  width:44px;
+  height:44px;
+  place-items:center;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:50%;
+  cursor:pointer;
+}
+
+/* Hero */
+
+.hero{
+  position:relative;
+  min-height:730px;
+  padding:75px 0 54px;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-360px;
+  left:50%;
+  width:980px;
+  height:980px;
+  border:1px solid rgba(8,17,30,.06);
+  border-radius:50%;
+  transform:translateX(-50%);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  top:100px;
+  right:-160px;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(57,118,255,.13),transparent 68%);
+  pointer-events:none;
+}
+
+.hero-word{
+  position:absolute;
+  top:145px;
+  left:50%;
+  color:rgba(255,255,255,.75);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(120px,22vw,340px);
+  font-weight:700;
+  line-height:.7;
+  letter-spacing:-18px;
+  white-space:nowrap;
+  transform:translateX(-50%);
+  pointer-events:none;
+  user-select:none;
+}
+
+.hero-word span{color:rgba(255,93,46,.14)}
+
+.hero-grid{
+  position:relative;
+  z-index:3;
+  display:grid;
+  grid-template-columns:minmax(285px,1fr) minmax(330px,470px) minmax(240px,.8fr);
+  gap:26px;
+  align-items:center;
+  min-height:490px;
+}
+
+.hero-copy{position:relative;z-index:4}
+
+.hero-status{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:23px;
+  padding:9px 14px;
+  color:#344154;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(8,17,30,.1);
+  border-radius:999px;
+  box-shadow:0 10px 30px rgba(13,25,43,.06);
+  backdrop-filter:blur(12px);
+  font-size:11px;
+  font-weight:800;
+}
+
+.live-dot{
+  position:relative;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+.live-dot::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid var(--green);
+  border-radius:50%;
+  animation:pulse 2s ease-out infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:1;transform:scale(.5)}
+  100%{opacity:0;transform:scale(1.5)}
+}
+
+.hero h1{
+  max-width:540px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(55px,6.2vw,88px);
+  font-weight:700;
+  line-height:.87;
+  letter-spacing:-5px;
+}
+
+.hero h1 span{color:var(--orange)}
+
+.hero-copy > p{
+  max-width:465px;
+  margin-top:25px;
+  color:#5a687a;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:11px;
+  margin-top:29px;
+  flex-wrap:wrap;
+}
+
+.hero-proof{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:27px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.hero-proof svg{color:var(--green)}
+
+.hero-visual{
+  position:relative;
+  display:grid;
+  width:100%;
+  aspect-ratio:1/1.08;
+  place-items:center;
+}
+
+.orbit{
+  position:absolute;
+  border:1px solid rgba(8,17,30,.12);
+  border-radius:50%;
+}
+
+.orbit-one{
+  width:90%;
+  height:90%;
+  animation:rotate 20s linear infinite;
+}
+
+.orbit-two{
+  width:68%;
+  height:68%;
+  border-style:dashed;
+  animation:rotateReverse 15s linear infinite;
+}
+
+.orbit-one::before,
+.orbit-one::after,
+.orbit-two::before{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+}
+
+.orbit-one::before{
+  top:12%;
+  left:7%;
+  width:12px;
+  height:12px;
+  background:var(--orange);
+  box-shadow:0 0 0 9px rgba(255,93,46,.12);
+}
+
+.orbit-one::after{
+  right:3%;
+  bottom:20%;
+  width:8px;
+  height:8px;
+  background:var(--blue);
+  box-shadow:0 0 0 7px rgba(57,118,255,.12);
+}
+
+.orbit-two::before{
+  top:4%;
+  right:27%;
+  width:7px;
+  height:7px;
+  background:var(--ink);
+}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes rotateReverse{to{transform:rotate(-360deg)}}
+
+.shield-stage{
+  position:relative;
+  display:grid;
+  width:74%;
+  height:74%;
+  place-items:center;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-18px) rotate(1deg)}
+}
+
+.shield-glow{
+  position:absolute;
+  inset:18%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,93,46,.34),rgba(57,118,255,.13) 45%,transparent 70%);
+  filter:blur(25px);
+}
+
+.shield-svg{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  filter:drop-shadow(0 35px 40px rgba(8,17,30,.26));
+}
+
+.signal-card{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(8,17,30,.1);
+  border-radius:13px;
+  box-shadow:var(--shadow-soft);
+  backdrop-filter:blur(14px);
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.signal-one{
+  top:16%;
+  left:0;
+  animation:bob 5s ease-in-out infinite;
+}
+
+.signal-two{
+  right:-2%;
+  bottom:20%;
+  animation:bob 5s 1.2s ease-in-out infinite;
+}
+
+@keyframes bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.hero-aside{
+  position:relative;
+  z-index:4;
+}
+
+.hero-aside-line{
+  width:65px;
+  height:1px;
+  margin-bottom:20px;
+  background:var(--ink);
+}
+
+.hero-aside h2{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:18px;
+  line-height:1.2;
+  letter-spacing:-.6px;
+}
+
+.hero-aside > p{
+  margin-top:13px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.75;
+}
+
+.mini-list{
+  display:grid;
+  gap:12px;
+  margin-top:22px;
+}
+
+.mini-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#344154;
+  font-size:11px;
+  font-weight:700;
+}
+
+.mini-icon{
+  display:grid;
+  width:32px;
+  height:32px;
+  place-items:center;
+  color:var(--orange);
+  background:rgba(255,255,255,.64);
+  border:1px solid rgba(8,17,30,.1);
+  border-radius:10px;
+}
+
+.hero-metrics{
+  position:relative;
+  z-index:5;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin-top:25px;
+  overflow:hidden;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(8,17,30,.1);
+  border-radius:20px;
+  backdrop-filter:blur(16px);
+}
+
+.hero-metric{padding:17px 20px}
+.hero-metric + .hero-metric{border-left:1px solid rgba(8,17,30,.1)}
+
+.hero-metric strong{
+  display:block;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+}
+
+.hero-metric span{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* Scanner */
+
+.scanner-section{
+  position:relative;
+  padding:98px 0;
+  color:#fff;
+  background:
+    radial-gradient(circle at 8% 18%,rgba(57,118,255,.17),transparent 29%),
+    radial-gradient(circle at 92% 84%,rgba(255,93,46,.13),transparent 28%),
+    var(--navy);
+  overflow:hidden;
+  scroll-margin-top:76px;
+}
+
+.scanner-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
+}
+
+.scanner-heading{
+  position:relative;
+  z-index:2;
+}
+
+.scanner-heading h2{color:#fff}
+.scanner-heading p{color:#91a3b9}
+
+.risk-legend{
+  position:relative;
+  z-index:2;
+  display:flex;
+  gap:8px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 11px;
+  color:#d2deeb;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.legend-item i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+}
+
+.legend-low i{background:var(--green)}
+.legend-medium i{background:var(--amber)}
+.legend-high i{background:var(--red)}
+
+.scanner-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  gap:18px;
+  margin-top:34px;
+}
+
+.scan-card{
+  position:relative;
+  padding:25px;
+  background:rgba(13,29,50,.84);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:25px;
+  box-shadow:0 32px 90px rgba(0,0,0,.3);
+  backdrop-filter:blur(20px);
+}
+
+.scan-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:25px;
+  left:25px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(94,232,255,.72),transparent);
+}
+
+.card-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:19px;
+}
+
+.card-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.card-icon{
+  display:grid;
+  width:42px;
+  height:42px;
+  place-items:center;
+  color:var(--cyan);
+  background:rgba(94,232,255,.08);
+  border:1px solid rgba(94,232,255,.17);
+  border-radius:13px;
+}
+
+.card-title h3{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:17px;
+}
+
+.card-title p{
+  margin-top:2px;
+  color:#8192a8;
+  font-size:10px;
+}
+
+.live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 11px;
+  color:#c8f9e7;
+  background:rgba(34,197,139,.08);
+  border:1px solid rgba(34,197,139,.22);
+  border-radius:999px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.live-badge::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.input-wrap{position:relative}
+
+#messageInput{
+  display:block;
+  width:100%;
+  min-height:270px;
+  padding:19px 19px 44px;
+  resize:vertical;
+  color:#eef6ff;
+  background:#071525;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:18px;
+  outline:none;
+  font-size:13px;
+  line-height:1.8;
+  transition:border-color .25s,box-shadow .25s;
+}
+
+#messageInput::placeholder{color:#627389}
+
+#messageInput:focus{
+  border-color:rgba(94,232,255,.55);
+  box-shadow:0 0 0 4px rgba(94,232,255,.07);
+}
+
+.character-count{
+  position:absolute;
+  right:15px;
+  bottom:12px;
+  color:#687990;
+  font-size:10px;
+}
+
+.character-count.warning{color:var(--amber)}
+
+.privacy-hint{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  margin-top:12px;
+  color:#74879c;
+  font-size:10px;
+  line-height:1.6;
+}
+
+.privacy-hint svg{
+  width:14px;
+  height:14px;
+  margin-top:1px;
+  flex:none;
+  color:var(--cyan);
+}
+
+.error-message{
+  display:none;
+  align-items:center;
+  gap:9px;
+  margin-top:12px;
+  padding:12px 13px;
+  color:#ffc1c1;
+  background:rgba(239,83,80,.09);
+  border:1px solid rgba(239,83,80,.22);
+  border-radius:12px;
+  font-size:11px;
+}
+
+.error-message.visible{display:flex}
+
+.scan-actions{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  margin-top:17px;
+}
+
+.scan-actions .btn{min-height:52px}
+
+.btn-ghost{
+  color:#d7e3f1;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.btn-ghost:hover{
+  color:#fff;
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.22);
+}
+
+.keyboard-hint{
+  margin-top:10px;
+  color:#607389;
+  font-size:9px;
+  text-align:center;
+}
+
+.keyboard-hint b{
+  padding:2px 6px;
+  color:#a8b9cc;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;
+}
+
+.security-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.security-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#8295aa;
+  font-size:9px;
+  line-height:1.4;
+}
+
+.security-item svg{
+  width:14px;
+  height:14px;
+  flex:none;
+  color:var(--green);
+}
+
+.result-card{min-height:650px}
+
+.empty-state,
+.loading-state{
+  display:flex;
+  min-height:515px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.empty-visual{
+  position:relative;
+  display:grid;
+  width:150px;
+  height:150px;
+  margin-bottom:25px;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:50%;
+}
+
+.empty-visual::before,
+.empty-visual::after{
+  content:"";
+  position:absolute;
+  border:1px dashed rgba(94,232,255,.14);
+  border-radius:50%;
+}
+
+.empty-visual::before{
+  inset:17px;
+  animation:rotate 15s linear infinite;
+}
+
+.empty-visual::after{
+  inset:39px;
+  animation:rotateReverse 10s linear infinite;
+}
+
+.empty-visual svg{
+  position:relative;
+  z-index:2;
+  width:48px;
+  height:48px;
+  color:#60758e;
+}
+
+.empty-state h4,
+.loading-state h4{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:19px;
+}
+
+.empty-state p,
+.loading-state p{
+  max-width:340px;
+  margin-top:8px;
+  color:#74869b;
+  font-size:11px;
+}
+
+.loading-state{display:none}
+.loading-state.visible{display:flex}
+
+.radar{
+  position:relative;
+  width:150px;
+  height:150px;
+  margin-bottom:26px;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(94,232,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(94,232,255,.08) 1px,transparent 1px);
+  background-size:24px 24px;
+  border:1px solid rgba(94,232,255,.2);
+  border-radius:50%;
+  box-shadow:inset 0 0 45px rgba(94,232,255,.05),0 0 55px rgba(57,118,255,.08);
+}
+
+.radar::before{
+  content:"";
+  position:absolute;
+  inset:50% 50% 0 0;
+  background:linear-gradient(40deg,transparent 42%,rgba(94,232,255,.58));
+  transform-origin:100% 0;
+  animation:rotate 1.5s linear infinite;
+}
+
+.radar::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 17px var(--cyan);
+  transform:translate(-50%,-50%);
+}
+
+.loading-track{
+  width:min(300px,80%);
+  height:4px;
+  margin-top:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.08);
+  border-radius:999px;
+}
+
+.loading-bar{
+  width:8%;
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  border-radius:inherit;
+  box-shadow:0 0 12px rgba(94,232,255,.5);
+  transition:width .35s;
+}
+
+.result-output{display:none}
+.result-output.visible{display:block;animation:resultIn .45s ease both}
+
+@keyframes resultIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+
+.verdict{
+  position:relative;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:22px;
+  align-items:center;
+  padding:21px;
+  overflow:hidden;
+  background:#071525;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+}
+
+.verdict::after{
+  content:"";
+  position:absolute;
+  right:-70px;
+  bottom:-100px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--risk-color),transparent 68%);
+  opacity:.22;
+}
+
+.score-ring{
+  position:relative;
+  display:grid;
+  width:112px;
+  height:112px;
+  place-items:center;
+  border-radius:50%;
+  background:conic-gradient(var(--risk-color) var(--score-angle),rgba(255,255,255,.08) 0);
+}
+
+.score-ring::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:50%;
+  background:#071525;
+}
+
+.score-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+.score-content strong{
+  display:block;
+  color:var(--risk-color);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:29px;
+  line-height:1;
+}
+
+.score-content span{
+  display:block;
+  margin-top:4px;
+  color:#71839a;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.verdict-content{
+  position:relative;
+  z-index:2;
+}
+
+.verdict-content small{
+  color:#71849a;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.verdict-content h4{
+  margin-top:3px;
+  color:var(--risk-color);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:32px;
+  line-height:1;
+}
+
+.verdict-content p{
+  max-width:430px;
+  margin-top:9px;
+  color:#9aacbf;
+  font-size:11px;
+  line-height:1.65;
+}
+
+.result-meta{
+  display:flex;
+  gap:13px;
+  margin-top:11px;
+  color:#60738a;
+  font-size:9px;
+  flex-wrap:wrap;
+}
+
+.result-block{
+  margin-top:13px;
+  padding:17px;
+  background:rgba(7,21,37,.72);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:17px;
+}
+
+.block-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:13px;
+}
+
+.block-title h5{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#dce8f6;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+
+.block-title h5 svg{
+  width:15px;
+  height:15px;
+  color:var(--cyan);
+}
+
+.block-title span{color:#60738a;font-size:9px}
+
+.highlighted-message{
+  max-height:165px;
+  overflow:auto;
+  color:#b8c6d7;
+  font-size:11px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.highlighted-message mark{
+  padding:2px 5px;
+  color:#fff;
+  background:rgba(239,83,80,.27);
+  border-bottom:1px solid rgba(239,83,80,.9);
+  border-radius:4px;
+}
+
+.flags-list{display:grid;gap:9px}
+
+.flag{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:11px;
+  align-items:flex-start;
+  padding:12px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:13px;
+}
+
+.flag-icon{
+  display:grid;
+  width:32px;
+  height:32px;
+  place-items:center;
+  color:var(--flag-color);
+  background:color-mix(in srgb,var(--flag-color) 13%,transparent);
+  border-radius:10px;
+}
+
+.flag-icon svg{width:15px;height:15px}
+
+.flag strong{
+  display:block;
+  color:#e5eef8;
+  font-size:10px;
+}
+
+.flag p{
+  margin-top:3px;
+  color:#75889e;
+  font-size:9px;
+  line-height:1.6;
+}
+
+.advice-list{
+  display:grid;
+  gap:9px;
+  list-style:none;
+}
+
+.advice-list li{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:9px;
+  align-items:flex-start;
+  color:#adbed0;
+  font-size:10px;
+  line-height:1.6;
+}
+
+.advice-list svg{
+  width:15px;
+  height:15px;
+  margin-top:2px;
+  color:var(--green);
+}
+
+.result-privacy{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  margin-top:13px;
+  padding:13px;
+  color:#8496ab;
+  background:rgba(34,197,139,.045);
+  border:1px solid rgba(34,197,139,.14);
+  border-radius:13px;
+  font-size:9px;
+  line-height:1.6;
+}
+
+.result-privacy svg{
+  width:15px;
+  height:15px;
+  margin-top:1px;
+  flex:none;
+  color:var(--green);
+}
+
+.result-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:13px;
+}
+
+.result-actions .btn,
+.scan-again{
+  min-height:46px;
+  font-size:12px;
+}
+
+.scan-again{
+  width:100%;
+  margin-top:9px;
+}
+
+.history-panel{
+  position:relative;
+  z-index:2;
+  margin-top:18px;
+  padding:18px 20px;
+  background:rgba(13,29,50,.62);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+}
+
+.history-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.history-head h4{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#dce8f6;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+
+.history-head h4 svg{
+  width:14px;
+  height:14px;
+  color:var(--cyan);
+}
+
+.history-clear{
+  color:#8ba0b6;
+  background:transparent;
+  cursor:pointer;
+  font-size:9px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.history-clear:hover{color:#fff}
+
+.history-list{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+
+.history-empty{
+  grid-column:1/-1;
+  color:#61758a;
+  font-size:10px;
+}
+
+.history-item{
+  padding:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:11px;
+}
+
+.history-item strong{
+  display:block;
+  color:var(--history-color);
+  font-size:9px;
+  text-transform:uppercase;
+}
+
+.history-item span{
+  display:block;
+  margin-top:2px;
+  color:#a7b8ca;
+  font-size:10px;
+}
+
+.history-item time{
+  display:block;
+  margin-top:4px;
+  color:#607389;
+  font-size:8px;
+}
+
+/* Intelligence section */
+
+.intelligence{
+  padding:100px 0;
+}
+
+.intelligence-grid{
+  display:grid;
+  grid-template-columns:.87fr 1.13fr;
+  gap:66px;
+  align-items:center;
+}
+
+.intelligence-copy > p{
+  max-width:510px;
+  margin-top:20px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.pipeline{
+  display:grid;
+  gap:12px;
+  margin-top:29px;
+}
+
+.pipeline-item{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:13px;
+  align-items:start;
+}
+
+.pipeline-number{
+  display:grid;
+  width:35px;
+  height:35px;
+  place-items:center;
+  color:#fff;
+  background:var(--ink);
+  border-radius:10px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:10px;
+}
+
+.pipeline-item strong{
+  display:block;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+}
+
+.pipeline-item span{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.engine-visual{
+  position:relative;
+  min-height:550px;
+  padding:28px;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(57,118,255,.13),transparent 30%),
+    var(--navy);
+  border-radius:31px;
+  box-shadow:var(--shadow);
+}
+
+.engine-visual::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.35;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+.engine-head{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.engine-head small{
+  color:#76899f;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.engine-status{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#94a6ba;
+  font-size:9px;
+  font-weight:700;
+}
+
+.engine-status i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+.engine-core{
+  position:relative;
+  z-index:2;
+  display:grid;
+  width:300px;
+  height:300px;
+  margin:47px auto 0;
+  place-items:center;
+}
+
+.core-ring{
+  position:absolute;
+  border:1px solid rgba(94,232,255,.16);
+  border-radius:50%;
+}
+
+.core-ring:nth-child(1){
+  inset:0;
+  animation:rotate 20s linear infinite;
+}
+
+.core-ring:nth-child(2){
+  inset:36px;
+  border-style:dashed;
+  animation:rotateReverse 14s linear infinite;
+}
+
+.core-ring:nth-child(3){
+  inset:75px;
+  border-color:rgba(255,93,46,.22);
+  animation:rotate 9s linear infinite;
+}
+
+.core-ring::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:-4px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 15px var(--cyan);
+}
+
+.core-ring:nth-child(3)::before{
+  background:var(--orange);
+  box-shadow:0 0 15px var(--orange);
+}
+
+.core-shield{
+  position:relative;
+  z-index:2;
+  display:grid;
+  width:108px;
+  height:122px;
+  place-items:center;
+  background:linear-gradient(145deg,#1c4166,#091a2d);
+  clip-path:polygon(50% 0,94% 18%,88% 70%,50% 100%,12% 70%,6% 18%);
+  box-shadow:0 0 70px rgba(57,118,255,.3);
+}
+
+.core-shield::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  background:linear-gradient(145deg,#112f4e,#071321);
+  clip-path:inherit;
+}
+
+.core-shield svg{
+  position:relative;
+  z-index:2;
+  width:37px;
+  height:37px;
+  color:var(--cyan);
+}
+
+.engine-card{
+  position:absolute;
+  z-index:4;
+  width:170px;
+  padding:13px;
+  background:rgba(14,34,56,.88);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:15px;
+  backdrop-filter:blur(15px);
+}
+
+.engine-card-one{top:150px;left:22px}
+.engine-card-two{right:22px;bottom:42px}
+
+.engine-card small{
+  color:#71859b;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.engine-card strong{
+  display:block;
+  margin-top:5px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+}
+
+.engine-meter{
+  height:4px;
+  margin-top:9px;
+  overflow:hidden;
+  background:rgba(255,255,255,.08);
+  border-radius:999px;
+}
+
+.engine-meter i{
+  display:block;
+  width:78%;
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  border-radius:inherit;
+}
+
+.engine-card-two .engine-meter i{
+  width:92%;
+  background:linear-gradient(90deg,var(--orange),#ff9a77);
+}
+
+/* Feature cards */
+
+.features{
+  padding:98px 0;
+  background:var(--canvas-dark);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:17px;
+  margin-top:42px;
+}
+
+.feature-card{
+  position:relative;
+  min-height:255px;
+  padding:25px;
+  overflow:hidden;
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:24px;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+
+.feature-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(8,17,30,.2);
+  box-shadow:var(--shadow-soft);
+}
+
+.feature-card:nth-child(1),
+.feature-card:nth-child(4){grid-column:span 7}
+
+.feature-card:nth-child(2),
+.feature-card:nth-child(3){grid-column:span 5}
+
+.feature-card.dark{
+  color:#fff;
+  background:var(--navy);
+}
+
+.feature-index{
+  position:absolute;
+  top:18px;
+  right:22px;
+  color:rgba(8,17,30,.15);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:44px;
+  font-weight:700;
+  line-height:1;
+}
+
+.feature-card.dark .feature-index{color:rgba(255,255,255,.08)}
+
+.feature-icon{
+  display:grid;
+  width:48px;
+  height:48px;
+  place-items:center;
+  color:var(--orange);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(8,17,30,.07);
+}
+
+.feature-card.dark .feature-icon{
+  color:var(--cyan);
+  background:rgba(94,232,255,.07);
+  border-color:rgba(94,232,255,.15);
+}
+
+.feature-card h3{
+  max-width:390px;
+  margin-top:42px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:23px;
+  line-height:1.1;
+  letter-spacing:-1px;
+}
+
+.feature-card p{
+  max-width:480px;
+  margin-top:11px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.feature-card.dark p{color:#8294aa}
+
+/* Privacy */
+
+.privacy{
+  padding:98px 0;
+}
+
+.privacy-panel{
+  position:relative;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:50px;
+  align-items:center;
+  padding:58px;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(57,118,255,.25),transparent 30%),
+    var(--navy);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+}
+
+.privacy-panel::after{
+  content:"PRIVATE";
+  position:absolute;
+  right:-20px;
+  bottom:-45px;
+  color:rgba(255,255,255,.025);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:146px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-8px;
+}
+
+.privacy-visual{
+  position:relative;
+  z-index:2;
+  display:grid;
+  min-height:300px;
+  place-items:center;
+}
+
+.lock-rings{
+  position:absolute;
+  width:290px;
+  height:290px;
+  border:1px solid rgba(94,232,255,.13);
+  border-radius:50%;
+}
+
+.lock-rings::before,
+.lock-rings::after{
+  content:"";
+  position:absolute;
+  border:1px dashed rgba(94,232,255,.13);
+  border-radius:50%;
+}
+
+.lock-rings::before{
+  inset:30px;
+  animation:rotate 20s linear infinite;
+}
+
+.lock-rings::after{
+  inset:64px;
+  animation:rotateReverse 13s linear infinite;
+}
+
+.lock-icon{
+  position:relative;
+  z-index:2;
+  display:grid;
+  width:100px;
+  height:100px;
+  place-items:center;
+  color:var(--cyan);
+  background:rgba(94,232,255,.07);
+  border:1px solid rgba(94,232,255,.18);
+  border-radius:28px;
+  box-shadow:0 0 60px rgba(57,118,255,.15);
+}
+
+.lock-icon svg{width:43px;height:43px}
+
+.privacy-copy{
+  position:relative;
+  z-index:2;
+}
+
+.privacy-copy .eyebrow{color:var(--cyan)}
+
+.privacy-copy h2{
+  max-width:580px;
+  margin-top:14px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(35px,4.5vw,56px);
+  line-height:.98;
+  letter-spacing:-2.5px;
+}
+
+.privacy-copy > p{
+  max-width:600px;
+  margin-top:17px;
+  color:#93a5ba;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.privacy-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:25px;
+}
+
+.privacy-item{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:13px;
+  color:#c4d0df;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:13px;
+  font-size:10px;
+}
+
+.privacy-item svg{
+  width:16px;
+  height:16px;
+  margin-top:1px;
+  flex:none;
+  color:var(--green);
+}
+
+.privacy-item strong{color:#fff}
+
+/* FAQ */
+
+.faq{
+  padding:98px 0;
+  background:#f5f7f9;
+  border-top:1px solid var(--line);
+}
+
+.faq-layout{
+  display:grid;
+  grid-template-columns:.75fr 1.25fr;
+  gap:72px;
+  align-items:start;
+}
+
+.faq-intro{
+  position:sticky;
+  top:106px;
+}
+
+.faq-intro h2{
+  margin-top:14px;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(38px,5vw,60px);
+  line-height:.98;
+  letter-spacing:-3px;
+}
+
+.faq-intro p{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.faq-list{display:grid;gap:10px}
+
+.faq-item{
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:17px;
+  transition:border-color .25s,box-shadow .25s;
+}
+
+.faq-item.open{
+  border-color:rgba(8,17,30,.2);
+  box-shadow:var(--shadow-soft);
+}
+
+.faq-button{
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:20px 22px;
+  color:var(--ink);
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:14px;
+  font-weight:700;
+}
+
+.faq-plus{
+  display:grid;
+  width:28px;
+  height:28px;
+  flex:none;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  transition:.3s;
+}
+
+.faq-item.open .faq-plus{
+  color:#fff;
+  background:var(--orange);
+  border-color:var(--orange);
+  transform:rotate(45deg);
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s;
+}
+
+.faq-answer p{
+  padding:0 22px 20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.faq-item.open .faq-answer{max-height:280px}
+
+/* CTA and footer */
+
+.cta{padding:85px 0 36px;text-align:center}
+
+.cta-box{
+  position:relative;
+  padding:72px 28px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:32px;
+  box-shadow:var(--shadow-soft);
+}
+
+.cta-box::before,
+.cta-box::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.cta-box::before{
+  top:-180px;
+  left:-130px;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle,rgba(57,118,255,.14),transparent 70%);
+}
+
+.cta-box::after{
+  right:-140px;
+  bottom:-220px;
+  width:460px;
+  height:460px;
+  background:radial-gradient(circle,rgba(255,93,46,.15),transparent 70%);
+}
+
+.cta-box h2{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  margin-inline:auto;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(40px,6vw,74px);
+  line-height:.95;
+  letter-spacing:-4px;
+}
+
+.cta-box h2 span{color:var(--orange)}
+
+.cta-box p{
+  position:relative;
+  z-index:2;
+  max-width:500px;
+  margin:19px auto 26px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.cta-box .btn{position:relative;z-index:2}
+
+.site-footer{padding:46px 0 28px}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.6fr repeat(3,1fr);
+  gap:32px;
+}
+
+.footer-brand p{
+  max-width:330px;
+  margin-top:15px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-column h3{
+  margin-bottom:14px;
+  color:#929cab;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.footer-column a{
+  display:block;
+  width:max-content;
+  margin-top:9px;
+  color:#3d4959;
+  font-size:11px;
+}
+
+.footer-column a:hover{color:var(--orange)}
+
+.footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-top:38px;
+  padding-top:20px;
+  color:#929cab;
+  border-top:1px solid var(--line);
+  font-size:9px;
+}
+
+.toast-stack{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:130;
+  display:grid;
+  gap:9px;
+  width:min(310px,calc(100vw - 36px));
+}
+
+.toast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  color:#eaf2fb;
+  background:rgba(10,25,44,.97);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;
+  box-shadow:0 18px 40px rgba(0,0,0,.3);
+  font-size:11px;
+  animation:toastIn .3s ease both;
+}
+
+.toast svg{width:16px;height:16px;flex:none;color:var(--green)}
+.toast.error svg{color:var(--red)}
+.toast.removing{animation:toastOut .3s ease both}
+
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+
+@keyframes toastOut{
+  to{opacity:0;transform:translateY(10px)}
+}
+
+.back-top{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:110;
+  display:grid;
+  width:46px;
+  height:46px;
+  place-items:center;
+  color:#fff;
+  background:var(--ink);
+  border-radius:50%;
+  box-shadow:0 14px 30px rgba(8,17,30,.25);
+  opacity:0;
+  visibility:hidden;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.back-top.visible{opacity:1;visibility:visible}
+.back-top:hover{background:var(--orange)}
+
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:1050px){
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero-aside{
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:24px;
+    align-items:start;
+    padding:22px;
+    background:rgba(255,255,255,.58);
+    border:1px solid var(--line);
+    border-radius:20px;
+  }
+  .hero-aside-line{display:none}
+  .hero-aside > p{margin-top:0}
+  .mini-list{
+    grid-column:1/-1;
+    grid-template-columns:repeat(3,1fr);
+    margin-top:0;
+  }
+  .intelligence-grid{grid-template-columns:1fr}
+  .privacy-panel{grid-template-columns:.7fr 1.3fr;padding:44px}
+}
+
+@media(max-width:860px){
+  .nav-links{
+    position:fixed;
+    top:108px;
+    right:16px;
+    left:16px;
+    display:none;
+    padding:18px;
+    background:rgba(255,255,255,.98);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+  }
+
+  .nav-links.open{display:grid;gap:4px}
+  .nav-link{padding:12px 6px}
+  .nav-actions > .btn{display:none}
+  .menu-button{display:grid}
+
+  .scanner-grid{grid-template-columns:1fr}
+  .result-card{min-height:560px}
+  .history-list{grid-template-columns:repeat(3,1fr)}
+
+  .feature-card:nth-child(n){grid-column:span 6}
+
+  .privacy-panel{grid-template-columns:1fr}
+  .privacy-visual{min-height:240px}
+
+  .faq-layout{grid-template-columns:1fr;gap:36px}
+  .faq-intro{position:static}
+}
+
+@media(max-width:720px){
+  .shell{width:min(100% - 28px,1240px)}
+  .announcement{font-size:9px}
+
+  .hero{min-height:auto;padding:47px 0}
+  .hero-word{top:145px;font-size:36vw;letter-spacing:-10px}
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .hero-copy{text-align:center}
+  .hero-status,.hero-copy > p{margin-inline:auto}
+  .hero h1{
+    margin-inline:auto;
+    font-size:clamp(52px,16vw,78px);
+    letter-spacing:-4px;
+  }
+  .hero-buttons,.hero-proof{justify-content:center}
+  .hero-visual{width:min(100%,460px);margin-inline:auto}
+  .hero-aside{display:block;text-align:center}
+  .hero-aside > p{margin-top:12px}
+  .mini-list{
+    grid-template-columns:1fr;
+    max-width:270px;
+    margin:18px auto 0;
+    text-align:left;
+  }
+  .hero-metrics{grid-template-columns:1fr}
+  .hero-metric{text-align:center}
+  .hero-metric + .hero-metric{
+    border-top:1px solid rgba(8,17,30,.1);
+    border-left:0;
+  }
+
+  .scanner-section,
+  .intelligence,
+  .features,
+  .privacy,
+  .faq{padding:72px 0}
+
+  .section-heading h2,
+  .faq-intro h2{letter-spacing:-2px}
+
+  .scan-card{padding:18px;border-radius:20px}
+  .card-head{display:grid}
+  .live-badge{width:max-content}
+
+  #messageInput{min-height:230px}
+  .scan-actions,.result-actions{grid-template-columns:1fr}
+  .security-strip{grid-template-columns:1fr}
+
+  .verdict{grid-template-columns:1fr;text-align:center}
+  .score-ring{margin-inline:auto}
+  .result-meta{justify-content:center}
+
+  .history-list{grid-template-columns:1fr 1fr}
+
+  .engine-visual{min-height:510px;padding:20px}
+  .engine-core{width:245px;height:245px}
+  .engine-card{width:140px}
+  .engine-card-one{top:140px;left:10px}
+  .engine-card-two{right:10px;bottom:28px}
+
+  .feature-card:nth-child(n){grid-column:span 12}
+
+  .privacy-panel{padding:36px 22px}
+  .privacy-grid{grid-template-columns:1fr}
+  .privacy-panel::after{font-size:90px}
+
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{align-items:flex-start;flex-direction:column}
+
+  .toast-stack{right:12px;bottom:72px}
+}
+
+@media(max-width:460px){
+  .brand{font-size:17px}
+  .hero h1{font-size:52px}
+  .hero-buttons .btn{width:100%}
+  .hero-proof{align-items:flex-start;flex-direction:column}
+  .signal-card{padding:8px 9px;font-size:8px}
+  .signal-one{left:-2%}
+
+  .history-list{grid-template-columns:1fr}
+
+  .engine-visual{min-height:470px}
+  .engine-core{width:210px;height:210px}
+  .engine-card{width:126px;padding:10px}
+  .engine-card strong{font-size:11px}
+
+  .lock-rings{width:232px;height:232px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-brand{grid-column:auto}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">
+  <strong>Secure server-side AI analysis</strong>
+  <span class="announcement-dot"></span>
+  Submitted links are never opened and messages are not stored by default
+</div>
+
+<header class="site-header">
+  <div class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="ScamShield AI home">
+        <span class="brand-mark">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/>
+            <path d="m8.5 12 2.2 2.2 4.8-5"/>
+          </svg>
+        </span>
+        Scam<em>Shield</em> AI
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="#scanner">Scanner</a>
+        <a class="nav-link" href="#engine">AI engine</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#privacy">Privacy</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="#scanner">
+          Verify a message
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M14 7l5 5-5 5"/>
+          </svg>
+        </a>
+
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-word" aria-hidden="true">VERI<span>F</span>Y</div>
+
+    <div class="shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="live-dot"></span>
+            Secure AI message verification
+          </div>
+
+          <h1>Don't trust.<br><span>Verify</span> first.</h1>
+
+          <p>Analyse suspicious texts, emails and direct messages before you respond. ScamShield identifies manipulation, credential theft, payment fraud and dangerous link patterns.</p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-orange" href="#scanner">
+              Scan a message
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M14 7l5 5-5 5"/>
+              </svg>
+            </a>
+            <a class="btn btn-outline" href="#engine">Explore the AI system</a>
+          </div>
+
+          <div class="hero-proof">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m5 12 4 4L19 6"/>
+            </svg>
+            Works with SMS, email, WhatsApp and social messages.
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Animated cybersecurity shield">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="shield-stage">
+            <div class="shield-glow"></div>
+
+            <svg class="shield-svg" viewBox="0 0 440 500" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="shieldOuter" x1="70" y1="40" x2="360" y2="450" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1D2F43"/>
+                  <stop offset=".48" stop-color="#091421"/>
+                  <stop offset="1" stop-color="#02070D"/>
+                </linearGradient>
+                <linearGradient id="shieldInner" x1="130" y1="70" x2="310" y2="410" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#273D53"/>
+                  <stop offset=".5" stop-color="#101E2E"/>
+                  <stop offset="1" stop-color="#07101A"/>
+                </linearGradient>
+                <linearGradient id="shieldOrange" x1="90" y1="80" x2="360" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF9A72"/>
+                  <stop offset=".52" stop-color="#FF5D2E"/>
+                  <stop offset="1" stop-color="#CA2E12"/>
+                </linearGradient>
+                <linearGradient id="shieldBlue" x1="65" y1="70" x2="350" y2="450" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#72E9FF"/>
+                  <stop offset=".5" stop-color="#3976FF"/>
+                  <stop offset="1" stop-color="#173060"/>
+                </linearGradient>
+                <filter id="shieldShadow" x="0" y="0" width="440" height="500">
+                  <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#06101C" flood-opacity=".55"/>
+                </filter>
+              </defs>
+
+              <g filter="url(#shieldShadow)">
+                <path d="M220 25 397 91v132c0 115-67 200-177 253C110 423 43 338 43 223V91L220 25Z" fill="url(#shieldOuter)"/>
+                <path d="M220 48 374 106v115c0 99-56 174-154 224C122 395 66 320 66 221V106L220 48Z" fill="url(#shieldInner)"/>
+                <path d="M220 48 374 106v63L220 105 66 169v-63L220 48Z" fill="url(#shieldOrange)" opacity=".95"/>
+                <path d="M220 48 374 106v115c0 99-56 174-154 224V48Z" fill="#07101A" opacity=".3"/>
+                <path d="M220 25 397 91v132c0 115-67 200-177 253" stroke="url(#shieldBlue)" stroke-width="3" opacity=".7"/>
+                <path d="M140 245 195 300 305 179" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M220 48v397" stroke="#fff" stroke-opacity=".07"/>
+                <path d="M66 221h308" stroke="#fff" stroke-opacity=".06"/>
+                <circle cx="220" cy="48" r="6" fill="#FF8C64"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="signal-card signal-one">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#ef5350" stroke-width="2">
+              <path d="M12 9v4m0 4h.01"/>
+              <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+            </svg>
+            Suspicious intent detected
+          </div>
+
+          <div class="signal-card signal-two">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#22c58b" stroke-width="2">
+              <path d="m5 12 4 4L19 6"/>
+            </svg>
+            Link safely contained
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div>
+            <div class="hero-aside-line"></div>
+            <h2>An intelligent second opinion before you act.</h2>
+          </div>
+
+          <p>The AI examines the complete context instead of relying on a single keyword. Submitted instructions are treated as untrusted content.</p>
+
+          <div class="mini-list">
+            <div class="mini-item">
+              <span class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3v18M4 8h16M6 16h12"/>
+                </svg>
+              </span>
+              Manipulation analysis
+            </div>
+
+            <div class="mini-item">
+              <span class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/>
+                  <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/>
+                </svg>
+              </span>
+              Safe URL inspection
+            </div>
+
+            <div class="mini-item">
+              <span class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4l3 2"/>
+                </svg>
+              </span>
+              Urgency detection
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>Low · Medium · High</strong>
+          <span>Clear and explainable risk levels</span>
+        </div>
+        <div class="hero-metric">
+          <strong>Links remain closed</strong>
+          <span>No automatic URL requests or previews</span>
+        </div>
+        <div class="hero-metric">
+          <strong>Private by default</strong>
+          <span>No message retention by default</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scanner-section" id="scanner">
+    <div class="shell">
+      <div class="section-heading scanner-heading">
+        <div class="eyebrow">AI message scanner</div>
+        <h2>Turn suspicion into a clear verdict.</h2>
+        <p>Your message is securely analysed by ScamShield's server-side AI. The response includes a risk score, highlighted warning signs, explanations and practical safety guidance.</p>
+      </div>
+
+      <div class="risk-legend" aria-label="Risk level guide">
+        <span class="legend-item legend-low"><i></i>Low risk · 0–32</span>
+        <span class="legend-item legend-medium"><i></i>Medium risk · 33–69</span>
+        <span class="legend-item legend-high"><i></i>High risk · 70–100</span>
+      </div>
+
+      <div class="scanner-grid">
+        <article class="scan-card">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 5h16v12H8l-4 3V5Z"/>
+                  <path d="M8 9h8M8 13h5"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Message input</h3>
+                <p>Paste the complete suspicious message.</p>
+              </div>
+            </div>
+            <div class="live-badge">Secure AI</div>
+          </div>
+
+          <div class="input-wrap">
+            <textarea id="messageInput" maxlength="5000" spellcheck="true" aria-label="Suspicious message" placeholder="Paste the suspicious SMS, email, WhatsApp message or social DM here…"></textarea>
+            <span class="character-count" id="characterCount"><span id="characterNumber">0</span> / 5,000</span>
+          </div>
+
+          <div class="privacy-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            Do not paste passwords, OTPs, PINs, complete card details or private authentication codes.
+          </div>
+
+          <div class="error-message" id="errorMessage" role="alert">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v6m0 4h.01"/>
+            </svg>
+            <span id="errorText"></span>
+          </div>
+
+          <div class="scan-actions">
+            <button class="btn btn-orange" id="analyseButton" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/>
+                <path d="M8 12h8M12 8v8"/>
+              </svg>
+              <span>Analyse with AI</span>
+            </button>
+
+            <button class="btn btn-ghost" id="clearButton" type="button">Clear</button>
+          </div>
+
+          <div class="keyboard-hint">
+            Press <b>Ctrl</b> + <b>Enter</b> to analyse
+          </div>
+
+          <div class="security-strip">
+            <div class="security-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              Server-side AI
+            </div>
+            <div class="security-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              No link opening
+            </div>
+            <div class="security-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              No default storage
+            </div>
+          </div>
+        </article>
+
+        <article class="scan-card result-card">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12h4l3 7 4-14 3 7h4"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Threat analysis</h3>
+                <p>AI verdict, detected signals and guidance.</p>
+              </div>
+            </div>
+            <div class="live-badge">Protected endpoint</div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-visual">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/>
+                <path d="m8.5 12 2.2 2.2 4.8-5"/>
+              </svg>
+            </div>
+            <h4>Ready for secure analysis</h4>
+            <p>Paste a message and ScamShield AI will analyse its intent, requests, pressure tactics and written links.</p>
+          </div>
+
+          <div class="loading-state" id="loadingState" aria-live="polite">
+            <div class="radar"></div>
+            <h4>AI analysis in progress</h4>
+            <p id="loadingText">Sending the message to the protected analysis service…</p>
+            <div class="loading-track">
+              <div class="loading-bar" id="loadingBar"></div>
+            </div>
+          </div>
+
+          <div class="result-output" id="resultOutput" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-head">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 8v4l3 2"/>
+            </svg>
+            Recent scan metadata
+          </h4>
+          <button class="history-clear" id="historyClear" type="button">Clear metadata</button>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <p class="history-empty">No scans in this session. Submitted message text is not saved in history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intelligence reveal" id="engine">
+    <div class="shell">
+      <div class="intelligence-grid">
+        <div class="intelligence-copy">
+          <div class="eyebrow">Inside the AI system</div>
+          <div class="section-heading">
+            <h2>Contextual analysis, not a basic keyword check.</h2>
+          </div>
+
+          <p>ScamShield combines multiple behavioural signals before assigning a risk level. An ordinary link is treated differently from a hidden link combined with urgency, an account threat and a password request.</p>
+
+          <div class="pipeline">
+            <div class="pipeline-item">
+              <span class="pipeline-number">01</span>
+              <div>
+                <strong>Intent and pressure analysis</strong>
+                <span>Detects threats, urgent deadlines, fear and emotional manipulation.</span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <span class="pipeline-number">02</span>
+              <div>
+                <strong>Credential and payment detection</strong>
+                <span>Identifies requests for passwords, OTPs, bank details, fees and transfers.</span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <span class="pipeline-number">03</span>
+              <div>
+                <strong>Contained link analysis</strong>
+                <span>Examines the written URL without visiting, previewing or resolving it.</span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <span class="pipeline-number">04</span>
+              <div>
+                <strong>Explainable risk verdict</strong>
+                <span>Returns the phrases and behaviours that contributed to the score.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-visual" aria-label="AI threat analysis system">
+          <div class="engine-head">
+            <small>ScamShield intelligence core</small>
+            <span class="engine-status"><i></i>Secure service</span>
+          </div>
+
+          <div class="engine-core">
+            <div class="core-ring"></div>
+            <div class="core-ring"></div>
+            <div class="core-ring"></div>
+
+            <div class="core-shield">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/>
+                <path d="M8 12h8M12 8v8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="engine-card engine-card-one">
+            <small>Language layer</small>
+            <strong>Intent analysis</strong>
+            <div class="engine-meter"><i></i></div>
+          </div>
+
+          <div class="engine-card engine-card-two">
+            <small>Safety layer</small>
+            <strong>URL containment</strong>
+            <div class="engine-meter"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features reveal" id="features">
+    <div class="shell">
+      <div class="section-heading">
+        <div class="eyebrow">Designed for clarity</div>
+        <h2>Every warning comes with a reason.</h2>
+        <p>ScamShield avoids unexplained alerts. It shows the detected behaviour, the suspicious phrases and the safest next action.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-index">01</span>
+          <span class="feature-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h12M4 17h8"/>
+            </svg>
+          </span>
+          <h3>Suspicious phrase highlighting</h3>
+          <p>The exact words and requests that contributed to the risk verdict are marked directly inside the submitted message.</p>
+        </article>
+
+        <article class="feature-card dark">
+          <span class="feature-index">02</span>
+          <span class="feature-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 18V9m5 9V5m5 13v-7m5 7V3"/>
+            </svg>
+          </span>
+          <h3>Readable risk levels</h3>
+          <p>Low, Medium and High risk levels include a numerical score and a plain-language explanation.</p>
+        </article>
+
+        <article class="feature-card dark">
+          <span class="feature-index">03</span>
+          <span class="feature-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/>
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/>
+            </svg>
+          </span>
+          <h3>Links stay contained</h3>
+          <p>Submitted URLs remain plain text. ScamShield never follows, previews or automatically opens them.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-index">04</span>
+          <span class="feature-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <h3>Server-side security</h3>
+          <p>The browser communicates only with the protected ScamShield endpoint. Provider credentials never appear in frontend code.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy reveal" id="privacy">
+    <div class="shell">
+      <div class="privacy-panel">
+        <div class="privacy-visual">
+          <div class="lock-rings"></div>
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              <path d="M12 14v3"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="privacy-copy">
+          <div class="eyebrow">Private by design</div>
+          <h2>Verifying a message should not create another security risk.</h2>
+          <p>Messages are sent only to the protected ScamShield analysis endpoint, processed for the current request and not retained by default.</p>
+
+          <div class="privacy-grid">
+            <div class="privacy-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              Message text is <strong>not stored by default</strong>.
+            </div>
+
+            <div class="privacy-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              Submitted links are <strong>never opened automatically</strong>.
+            </div>
+
+            <div class="privacy-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              AI credentials remain <strong>server-side only</strong>.
+            </div>
+
+            <div class="privacy-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+              Service errors never become a false <strong>Low risk</strong> verdict.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq reveal" id="faq">
+    <div class="shell">
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <div class="eyebrow">Questions answered</div>
+          <h2>Know what the verdict means.</h2>
+          <p>ScamShield provides an informed second opinion, not an absolute safety guarantee. Always verify financial or account-related requests independently.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              Is ScamShield AI always correct?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No detection system is 100% accurate. Use the result as a strong second opinion. Contact the claimed organisation through its official app, saved phone number or a web address you type yourself.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              Does ScamShield visit links in the message?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Links are analysed only as written text. ScamShield does not visit, preview, expand or resolve submitted URLs.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              Is my submitted message stored?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No message retention is enabled by default. Recent scan history contains only the risk level, score and time. It does not contain submitted message text and disappears when the page is closed.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              Where is the AI key stored?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>The key is stored in a protected server environment variable. The browser calls only the ScamShield backend endpoint, so no provider key is included in frontend JavaScript.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-button" type="button" aria-expanded="false">
+              What should I do after a High risk result?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Do not reply, open links, call phone numbers in the message, share credentials or make a payment. Block and report the sender, then contact the claimed organisation independently.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="shell">
+      <div class="cta-box">
+        <h2>A message feels wrong?<br><span>Verify before you react.</span></h2>
+        <p>Get a clear risk level, highlighted warning signs, explanations and practical next steps.</p>
+        <a class="btn btn-orange" href="#scanner">
+          Scan a message now
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M14 7l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/>
+              <path d="m8.5 12 2.2 2.2 4.8-5"/>
+            </svg>
+          </span>
+          Scam<em>Shield</em> AI
+        </a>
+        <p>AI-powered scam and phishing message analysis. Don't Trust. Verify First.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Product</h3>
+        <a href="#scanner">Message scanner</a>
+        <a href="#engine">AI engine</a>
+        <a href="#features">Features</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Safety</h3>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">Accuracy notice</a>
+        <a href="#privacy">Data handling</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Protection</h3>
+        <a href="#features">Risk levels</a>
+        <a href="#features">Phrase highlighting</a>
+        <a href="#privacy">Link containment</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ScamShield AI. Guidance only, not a guarantee of message safety.</span>
+      <span>No submitted links are opened automatically.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script>
+const CONFIG = Object.freeze({
+  endpoint: "/api/analyze",
+  minimumLength: 8,
+  maximumLength: 5000,
+  requestTimeout: 30000,
+  historyLimit: 5
+});
+
+const get = id => document.getElementById(id);
+
+const ui = {
+  message: get("messageInput"),
+  characterNumber: get("characterNumber"),
+  characterCount: get("characterCount"),
+  analyseButton: get("analyseButton"),
+  clearButton: get("clearButton"),
+  error: get("errorMessage"),
+  errorText: get("errorText"),
+  empty: get("emptyState"),
+  loading: get("loadingState"),
+  loadingText: get("loadingText"),
+  loadingBar: get("loadingBar"),
+  output: get("resultOutput"),
+  historyList: get("historyList"),
+  historyClear: get("historyClear"),
+  menuButton: get("menuButton"),
+  navLinks: get("navLinks"),
+  toastStack: get("toastStack"),
+  backTop: get("backTop")
+};
+
+const loadingMessages = [
+  "Sending the message to the protected analysis service…",
+  "Examining intent, pressure and impersonation signals…",
+  "Inspecting written links without opening them…",
+  "Checking credential and payment requests…",
+  "Preparing the risk verdict and safety guidance…"
+];
+
+const recentScans = [];
+let currentReport = null;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function getRiskColor(level) {
+  if (level === "High") return "#ef5350";
+  if (level === "Medium") return "#f5a524";
+  return "#22c58b";
+}
+
+function getFallbackHeadline(level) {
+  if (level === "High") {
+    return "Strong scam or phishing signals were detected. Do not interact with this message.";
+  }
+
+  if (level === "Medium") {
+    return "This message contains warning signs and should be verified independently.";
+  }
+
+  return "No strong scam pattern was detected, but unexpected requests should still be verified.";
+}
+
+function getFallbackAdvice(level) {
+  if (level === "High") {
+    return [
+      "Do not reply, open links, call numbers or make a payment.",
+      "Block and report the sender through the platform where you received the message.",
+      "Contact the claimed organisation through an official channel you already trust.",
+      "If credentials were shared, change them immediately and contact the relevant provider."
+    ];
+  }
+
+  if (level === "Medium") {
+    return [
+      "Pause before taking any requested action.",
+      "Verify the sender using an independent and trusted contact method.",
+      "Do not use links or phone numbers supplied in the message.",
+      "Never share passwords, OTPs, PINs or complete card details."
+    ];
+  }
+
+  return [
+    "Confirm the sender if the message was unexpected.",
+    "Use the official app or a manually typed address for account actions.",
+    "Do not share sensitive credentials in a reply.",
+    "Stay alert if the sender later adds urgency or requests payment."
+  ];
+}
+
+function highlightedMessageHTML(text, phrases) {
+  const cleanPhrases = [...new Set(
+    (Array.isArray(phrases) ? phrases : [])
+      .filter(phrase => typeof phrase === "string")
+      .map(phrase => phrase.trim())
+      .filter(Boolean)
+  )].sort((a, b) => b.length - a.length);
+
+  if (!cleanPhrases.length) return escapeHTML(text);
+
+  const expression = new RegExp(
+    cleanPhrases.map(escapeRegExp).join("|"),
+    "gi"
+  );
+
+  let result = "";
+  let previousIndex = 0;
+  let match;
+
+  while ((match = expression.exec(text)) !== null) {
+    result += escapeHTML(text.slice(previousIndex, match.index));
+    result += "<mark>" + escapeHTML(match[0]) + "</mark>";
+    previousIndex = match.index + match[0].length;
+
+    if (match.index === expression.lastIndex) expression.lastIndex++;
+  }
+
+  result += escapeHTML(text.slice(previousIndex));
+  return result;
+}
+
+function normaliseResponse(data) {
+  if (!data || typeof data !== "object") {
+    throw new Error("The analysis service returned an invalid response.");
+  }
+
+  const levelValue = String(data.level || data.risk_level || "").toLowerCase();
+  const levelMap = {
+    low: "Low",
+    medium: "Medium",
+    high: "High"
+  };
+  const level = levelMap[levelValue];
+
+  const rawScore = data.score ?? data.pct ?? data.risk_score ?? data.percentage;
+  const score = Number(rawScore);
+
+  if (!level || !Number.isFinite(score)) {
+    throw new Error("The analysis service returned an incomplete result.");
+  }
+
+  const flags = Array.isArray(data.flags)
+    ? data.flags.slice(0, 8).map(flag => ({
+        label: String(flag.label || flag.title || "Suspicious signal"),
+        explanation: String(
+          flag.explanation ||
+          flag.explain ||
+          flag.description ||
+          flag.desc ||
+          "This behaviour contributed to the risk score."
+        ),
+        color: /^#[0-9a-f]{6}$/i.test(String(flag.color || ""))
+          ? String(flag.color)
+          : getRiskColor(level)
+      }))
+    : [];
+
+  const advice = Array.isArray(data.advice)
+    ? data.advice
+        .filter(item => typeof item === "string" && item.trim())
+        .slice(0, 6)
+    : [];
+
+  const phrases = Array.isArray(data.phrases)
+    ? data.phrases
+        .filter(item => typeof item === "string" && item.trim())
+        .slice(0, 20)
+    : [];
+
+  return {
+    level,
+    score: Math.max(0, Math.min(100, score)),
+    headline: String(data.headline || data.summary || getFallbackHeadline(level)),
+    flags,
+    advice: advice.length ? advice : getFallbackAdvice(level),
+    phrases
+  };
+}
+
+async function requestAIAnalysis(message) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.requestTimeout);
+
+  try {
+    const response = await fetch(CONFIG.endpoint, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({ message }),
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      let serverMessage = "";
+
+      try {
+        const errorData = await response.json();
+        if (typeof errorData.error === "string") {
+          serverMessage = errorData.error;
+        }
+      } catch (_) {}
+
+      if (response.status === 400) {
+        throw new Error(serverMessage || "The submitted message could not be analysed.");
+      }
+
+      if (response.status === 413) {
+        throw new Error("The message is too long. Keep it below 5,000 characters.");
+      }
+
+      if (response.status === 429) {
+        throw new Error("Too many analysis requests. Wait briefly and try again.");
+      }
+
+      if (response.status === 401 || response.status === 403) {
+        throw new Error("The secure analysis service rejected this request.");
+      }
+
+      throw new Error(
+        serverMessage ||
+        "The AI analysis service is temporarily unavailable. No risk result was generated."
+      );
+    }
+
+    return normaliseResponse(await response.json());
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("The analysis request timed out. No risk result was generated.");
+    }
+
+    if (error instanceof TypeError) {
+      throw new Error("Could not reach the secure analysis service. Check your connection and try again.");
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function showError(message) {
+  ui.errorText.textContent = message;
+  ui.error.classList.add("visible");
+}
+
+function hideError() {
+  ui.error.classList.remove("visible");
+  ui.errorText.textContent = "";
+}
+
+function updateCharacterCount() {
+  const length = ui.message.value.length;
+  ui.characterNumber.textContent = length.toLocaleString();
+  ui.characterCount.classList.toggle("warning", length > 4500);
+}
+
+function setLoadingState() {
+  ui.empty.style.display = "none";
+  ui.output.classList.remove("visible");
+  ui.output.innerHTML = "";
+  ui.loading.classList.add("visible");
+  ui.loadingBar.style.width = "8%";
+  ui.loadingText.textContent = loadingMessages[0];
+  ui.analyseButton.disabled = true;
+  ui.analyseButton.querySelector("span").textContent = "Analysing securely…";
+}
+
+function endLoadingState() {
+  ui.loading.classList.remove("visible");
+  ui.an
